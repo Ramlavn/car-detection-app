@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+yolo.pt
+faster_rcnn.pth
+mask_rcnn.pth
+*.zip
