@@ -407,7 +407,12 @@ def ensure_model_file(path, env_name):
     model_path = Path(path)
     if model_path.exists():
         return True
-    model_url = os.environ.get(env_name)
+    default_urls = {
+        "YOLO_MODEL_URL": "https://github.com/Ramlavn/car-detection-app/releases/download/v1.0/yolo.pt",
+        "FASTER_MODEL_URL": "https://github.com/Ramlavn/car-detection-app/releases/download/v1.0/faster_rcnn.pth",
+        "MASK_MODEL_URL": "https://github.com/Ramlavn/car-detection-app/releases/download/v1.0/mask_rcnn.pth",
+    }
+    model_url = os.environ.get(env_name, default_urls.get(env_name))
     if not model_url:
         return False
     with st.spinner(f"Downloading {model_path.name} first time..."):
